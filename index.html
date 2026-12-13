@@ -279,6 +279,9 @@
   }
   .footer a{color:var(--accent);text-decoration:none;font-weight:800;letter-spacing:.02em;transition:color .15s;}
   .footer a:hover{color:var(--accent-hi);text-decoration:underline}
+  .alt-wrap{margin-top:6px;font-size:.72rem}
+  .alt-wrap a{color:var(--muted);font-weight:700}
+  .alt-wrap a:hover{color:var(--accent)}
   @media (min-width: 640px){ .footer{font-size:.78rem;padding:14px 24px calc(14px + env(safe-area-inset-bottom))} :root{--footer-h:76px} }
 
   #toast{
@@ -495,6 +498,7 @@
 <footer class="footer">
   <span data-i18n="footer-dev">Développé par</span>
   <a href="https://bstudio136.github.io/mylink/" target="_blank" rel="noopener" id="footer-link">Bstudio136</a>
+  <div class="alt-wrap"><a href="index2.html" id="alt-link" data-i18n="alt-link">🔁 Version de secours (ntfy)</a></div>
 </footer>
 
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -521,7 +525,7 @@ const I18N = {
     'receive-title': 'Recevoir des fichiers', 'receive-sub': "Saisis le code de l'autre téléphone",
     'manual-mode': 'Mode manuel', 'manual-suffix': '(sans serveur de signalisation)',
     'manual-desc': "Pas de serveur de signalisation ; échange manuel de l'offre et de la réponse WebRTC.",
-    'hint-auto': "Les fichiers voyagent <strong>directement</strong> entre les appareils : aucun fichier n'est stocké sur le service de signalisation. Le mode automatique transmet à ntfy.sh les informations temporaires nécessaires à WebRTC. Le code à 6 chiffres expire après 5 minutes. <strong>Après connexion, un code de sécurité (SAS) est affiché sur les deux appareils : compare-les pour détecter une éventuelle interception.</strong>",
+    'hint-auto': "Les fichiers voyagent <strong>directement</strong> entre les appareils : aucun fichier n'est stocké sur le serveur de signalisation. Le mode automatique transmet au serveur Cloudflare les informations temporaires nécessaires à WebRTC. Le code à 6 chiffres expire après 5 minutes. <strong>Après connexion, un code de sécurité (SAS) est affiché sur les deux appareils : compare-les pour détecter une éventuelle interception.</strong>",
     'hint-manual': "<strong>Mode manuel :</strong> aucun serveur de signalisation n'est utilisé. Tu devras échanger deux codes par copier-coller (SMS, messagerie…) ou en scannant les QR codes affichés. Le transfert des fichiers reste identique et pair-à-pair.",
     'pairing-code-label': "Code d'invitation",
     'pairing-code-hint': "Copie le code ou scanne le QR. Vérifie ensuite le code de sécurité affiché sur les deux appareils.",
@@ -590,6 +594,7 @@ const I18N = {
     'signal-error': 'Serveur de signalisation injoignable — utilise le mode manuel.',
     'error-prefix': 'Erreur',
     'footer-dev': 'Développé par',
+    'alt-link': '🔁 Version de secours (ntfy)',
     'decomp-unavailable': 'Ce navigateur ne sait pas décompresser. Utilise un navigateur plus récent.',
     'code-unreadable': 'Code illisible (format inconnu).',
     'share-text': "Code Transfert P2P : {code}\nOuvre l'app et appuie sur « Recevoir ».",
@@ -623,7 +628,7 @@ const I18N = {
     'receive-title': 'Receive files', 'receive-sub': "Enter the other phone's code",
     'manual-mode': 'Manual mode', 'manual-suffix': '(no signaling server)',
     'manual-desc': 'No signaling service; manually exchange the WebRTC offer and answer.',
-    'hint-auto': "Files travel <strong>directly</strong> between devices: no file is stored by the signaling service. Automatic pairing sends temporary WebRTC connection details through ntfy.sh. The 6-digit code expires after 5 minutes. <strong>After connecting, a security code (SAS) is shown on both devices: compare them to detect interception.</strong>",
+    'hint-auto': "Files travel <strong>directly</strong> between devices: no file is stored by the signaling server. Automatic pairing sends temporary WebRTC connection details through the Cloudflare server. The 6-digit code expires after 5 minutes. <strong>After connecting, a security code (SAS) is shown on both devices: compare them to detect interception.</strong>",
     'hint-manual': "<strong>Manual mode:</strong> no signaling server is used. You will have to exchange two codes via copy/paste (SMS, messaging…) or by scanning the displayed QR codes. File transfer remains identical and peer-to-peer.",
     'pairing-code-label': 'Temporary invitation',
     'pairing-code-hint': 'Copy the code or scan its QR. Then verify the security code on both devices.',
@@ -692,6 +697,7 @@ const I18N = {
     'signal-error': 'Signaling server unreachable — use manual mode.',
     'error-prefix': 'Error',
     'footer-dev': 'Developed by',
+    'alt-link': '🔁 Backup version (ntfy)',
     'decomp-unavailable': 'This browser cannot decompress. Use a more recent browser.',
     'code-unreadable': 'Code unreadable (unknown format).',
     'share-text': 'P2P Transfer code: {code}\nOpen the app and tap "Receive".',
@@ -724,7 +730,7 @@ const I18N = {
     'receive-title': 'Ricevi file', 'receive-sub': "Inserisci il codice dell'altro telefono",
     'manual-mode': 'Modalità manuale', 'manual-suffix': '(senza server di segnalazione)',
     'manual-desc': 'Nessun servizio di segnalazione; scambia manualmente offerta e risposta WebRTC.',
-    'hint-auto': "I file viaggiano <strong>direttamente</strong> da un dispositivo all'altro: nessun file viene memorizzato su un server. Il codice a 6 cifre scade dopo 5 minuti. <strong>Dopo la connessione, un codice di sicurezza (SAS) viene mostrato su entrambi i dispositivi: confrontali per rilevare un'intercettazione.</strong>",
+    'hint-auto': "I file viaggiano <strong>direttamente</strong> da un dispositivo all'altro: nessun file viene memorizzato sul server di segnalazione. Il codice a 6 cifre scade dopo 5 minuti. <strong>Dopo la connessione, un codice di sicurezza (SAS) viene mostrato su entrambi i dispositivi: confrontali per rilevare un'intercettazione.</strong>",
     'hint-manual': "<strong>Modalità manuale:</strong> nessun server di segnalazione viene utilizzato. Dovrai scambiare due codici tramite copia/incolla (SMS, messaggistica…) o scansionando i QR code visualizzati. Il trasferimento dei file rimane identico e peer-to-peer.",
     'pairing-code-label': 'Invito temporaneo',
     'pairing-code-hint': 'Copia il codice o scansiona il QR. Verifica poi il codice di sicurezza sui due dispositivi.',
@@ -793,6 +799,7 @@ const I18N = {
     'signal-error': 'Server di segnalazione irraggiungibile — usa la modalità manuale.',
     'error-prefix': 'Errore',
     'footer-dev': 'Sviluppato da',
+    'alt-link': '🔁 Versione di riserva (ntfy)',
     'decomp-unavailable': 'Questo browser non sa decomprimere. Usa un browser più recente.',
     'code-unreadable': 'Codice illeggibile (formato sconosciuto).',
     'share-text': "Codice Trasferimento P2P: {code}\nApri l'app e tocca « Ricevi ».",
@@ -825,7 +832,7 @@ const I18N = {
     'receive-title': 'Dosya al', 'receive-sub': "Diğer telefonun kodunu gir",
     'manual-mode': 'Manuel mod', 'manual-suffix': '(sinyal sunucusu olmadan)',
     'manual-desc': 'Sinyal hizmeti kullanmaz; WebRTC teklifini ve yanıtını elle değiş tokuş et.',
-    'hint-auto': "Dosyalar doğrudan bir cihazdan diğerine gider: hiçbir dosya sunucuda saklanmaz. 6 haneli kod 5 dakika sonra geçersiz olur. <strong>Bağlantıdan sonra her iki cihazda bir güvenlik kodu (SAS) gösterilir: araya girme olup olmadığını anlamak için bunları karşılaştır.</strong>",
+    'hint-auto': "Dosyalar doğrudan bir cihazdan diğerine gider: hiçbir dosya sinyal sunucusunda saklanmaz. 6 haneli kod 5 dakika sonra geçersiz olur. <strong>Bağlantıdan sonra her iki cihazda bir güvenlik kodu (SAS) gösterilir: araya girme olup olmadığını anlamak için bunları karşılaştır.</strong>",
     'hint-manual': "<strong>Manuel mod:</strong> hiçbir sinyal sunucusu kullanılmaz. İki kodu kopyala-yapıştır (SMS, mesajlaşma…) veya gösterilen QR kodlarını tarayarak değiştirmen gerekecek. Dosya transferi aynı kalır ve eşler arasıdır.",
     'pairing-code-label': 'Geçici davet',
     'pairing-code-hint': 'Kodu kopyala veya QR kodunu tara. Ardından iki cihazdaki güvenlik kodunu karşılaştır.',
@@ -894,6 +901,7 @@ const I18N = {
     'signal-error': 'Sinyal sunucusuna ulaşılamıyor — manuel modu kullan.',
     'error-prefix': 'Hata',
     'footer-dev': 'Geliştiren:',
+    'alt-link': '🔁 Yedek sürüm (ntfy)',
     'decomp-unavailable': 'Bu tarayıcı açmayı bilmiyor. Daha yeni bir tarayıcı kullan.',
     'code-unreadable': 'Kod okunamıyor (bilinmeyen biçim).',
     'share-text': 'P2P Transfer kodu: {code}\nUygulamayı aç ve « Al » düğmesine bas.',
@@ -1329,8 +1337,9 @@ const ICE_CONFIG = {
     { urls: 'turn:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' }
   ]
 };
-const NTFY = 'https://ntfy.sh/';
-const TOPIC_PREFIX = 'ftx7q-';
+
+// ✅ NOUVELLE URL CLOUDFLARE WEBSOCKET
+const SIGNAL_URL = 'wss://ftxp2p-signal.sbavalux121.workers.dev';
 const PAIRING_TTL = 5 * 60 * 1000; // 5 min
 
 /* ============================================================
@@ -1340,8 +1349,8 @@ const CHUNK = 16 * 1024;
 const HIGH_WATER = 8 * 1024 * 1024;
 const LOW_WATER  = 1 * 1024 * 1024;
 
-let pc = null, dc = null, es = null;
-let mode = 'ntfy';
+let pc = null, dc = null;
+let mode = 'auto'; // 'auto' au lieu de 'ntfy'
 let role = null;
 let pairingCode = '';
 let sessionStart = 0;
@@ -1455,6 +1464,7 @@ async function createOfferSDP(){
   return pc.localDescription.sdp;
 }
 async function createAnswerSDP(offerSdp){
+  if (pc) { try { pc.close(); } catch(e){} }
   pc = new RTCPeerConnection(ICE_CONFIG);
   wirePC();
   pc.ondatachannel = e => setupChannel(e.channel);
@@ -1788,26 +1798,68 @@ function queueFiles(files){
 }
 
 /* ============================================================
-   9. Signalisation — sans HMAC (6 chiffres trop faibles)
-   La sécurité est assurée par le SAS post-connexion.
+   9. Signalisation via WebSocket Cloudflare
    ============================================================ */
-function subscribe(topic, onMsg, onFail){
-  const src = new EventSource(NTFY + topic + '/sse');
-  let errors = 0;
-  src.onopen = () => { errors = 0; };
-  src.onmessage = ev => {
-    try{
-      const d = JSON.parse(ev.data);
-      if (d.event !== 'message') return;
-      onMsg(JSON.parse(d.message));
-    }catch(_){}
+let signalSocket = null;
+let signalOnMessage = null;
+let signalReconnectTimer = null;
+let signalRoom = null;
+
+function connectSignal(roomCode, onMessage, onOpen, onFail) {
+  if (signalSocket && signalSocket.readyState <= 1) {
+    signalSocket.close();
+  }
+  signalRoom = roomCode;
+  signalOnMessage = onMessage;
+
+  const url = `${SIGNAL_URL}/?room=${encodeURIComponent(roomCode)}`;
+  signalSocket = new WebSocket(url);
+
+  signalSocket.onopen = () => {
+    if (signalReconnectTimer) {
+      clearTimeout(signalReconnectTimer);
+      signalReconnectTimer = null;
+    }
+    if (onOpen) onOpen();
   };
-  src.onerror = () => { if (++errors >= 4 && onFail) onFail(); };
-  return src;
+
+  signalSocket.onmessage = (event) => {
+    let msg;
+    try { msg = JSON.parse(event.data); } catch (_) { return; }
+    if (signalOnMessage) signalOnMessage(msg);
+  };
+
+  signalSocket.onerror = () => {};
+
+  signalSocket.onclose = () => {
+    if (!signalRoom) return;
+    if (signalReconnectTimer) clearTimeout(signalReconnectTimer);
+    signalReconnectTimer = setTimeout(() => {
+      if (signalRoom) {
+        connectSignal(signalRoom, signalOnMessage, onOpen, onFail);
+      }
+    }, 1500);
+  };
 }
-async function publish(topic, payload){
-  const response = await fetch(NTFY + topic, { method: 'POST', body: JSON.stringify(payload) });
-  if (!response.ok) throw new Error('Signalisation HTTP ' + response.status);
+
+function sendSignal(msg) {
+  if (signalSocket && signalSocket.readyState === WebSocket.OPEN) {
+    signalSocket.send(JSON.stringify(msg));
+    return true;
+  }
+  return false;
+}
+
+function closeSignal() {
+  if (signalReconnectTimer) {
+    clearTimeout(signalReconnectTimer);
+    signalReconnectTimer = null;
+  }
+  signalRoom = null;
+  if (signalSocket) {
+    try { signalSocket.close(); } catch (_) {}
+    signalSocket = null;
+  }
 }
 
 /* ============================================================
@@ -1846,27 +1898,48 @@ async function startHost(){
       } catch(_){}
       setHostStatus(t('manual-step-2-host'), '');
     }else{
-      const topic = TOPIC_PREFIX + pairingCode;
-      es = subscribe(topic, async msg => {
-        if (msg.t !== 'answer') return;
-        if (!Number.isFinite(msg.ts) || Math.abs(Date.now() - msg.ts) > PAIRING_TTL) return;
-        if (!pc || pc.signalingState !== 'have-local-offer') return;
-        clearInterval(offerTimer); offerTimer = null;
-        try{
-          await pc.setRemoteDescription({ type: 'answer', sdp: msg.sdp });
-          setHostStatus(t('answer-received'), 'spin');
-        }catch(e){
-          setHostStatus(t('answer-invalid'), 'err');
-        }
-      }, () => setHostStatus(t('signal-error'), 'err'));
+      const room = pairingCode;
 
-      const pub = async () => {
-        try { await publish(topic, { t: 'offer', sdp, ts: Date.now() }); }
-        catch(_) { setHostStatus(t('signal-error'), 'err'); }
+      connectSignal(
+        room,
+        async (msg) => {
+          if (msg.type === 'answer') {
+            if (offerTimer) { clearInterval(offerTimer); offerTimer = null; }
+            if (!pc || pc.signalingState !== 'have-local-offer') return;
+            try {
+              await pc.setRemoteDescription({ type: 'answer', sdp: msg.sdp });
+              setHostStatus(t('answer-received'), 'spin');
+            } catch (e) {
+              setHostStatus(t('answer-invalid'), 'err');
+            }
+          }
+          if (msg.type === 'ice' && pc && msg.candidate) {
+            try { await pc.addIceCandidate(msg.candidate); } catch (_) {}
+          }
+          if (msg.type === 'peer-left') {
+            setHostStatus(t('channel-closed'), 'err');
+          }
+        },
+        () => {
+          const sendOffer = () => {
+            if (!connectedOnce) {
+              sendSignal({ type: 'offer', sdp });
+            }
+          };
+          sendOffer();
+          offerTimer = setInterval(sendOffer, 2000);
+          setHostStatus(t('waiting-peer'), 'spin');
+        },
+        () => {
+          setHostStatus(t('signal-error'), 'err');
+        }
+      );
+
+      pc.onicecandidate = (event) => {
+        if (event.candidate) {
+          sendSignal({ type: 'ice', candidate: event.candidate.toJSON() });
+        }
       };
-      pub();
-      offerTimer = setInterval(pub, 5000);
-      setHostStatus(t('waiting-peer'), 'spin');
     }
   }catch(e){
     setHostStatus(t('error-prefix') + ' : ' + e.message, 'err');
@@ -1884,7 +1957,7 @@ function expirePairing(){
   pairingTimer = null;
   if (connectedOnce) return;
   if (offerTimer) { clearInterval(offerTimer); offerTimer = null; }
-  if (es) { try { es.close(); } catch(_){} es = null; }
+  closeSignal();
   if (role === 'host') setHostStatus(t('code-expired'), 'err');
   if (role === 'join'){
     const st = $('#join-status');
@@ -1933,47 +2006,61 @@ async function joinWithCode(){
   st.innerHTML = '<span class="spinner"></span><span></span>';
   st.lastChild.textContent = t('searching-peer');
 
-  const topic = TOPIC_PREFIX + code;
   pairingTimer = setTimeout(() => {
     if (role !== 'join' || connectedOnce) return;
-    if (es) { es.close(); es = null; }
+    closeSignal();
     st.className = 'status err';
     st.textContent = t('code-expired');
   }, PAIRING_TTL);
 
-  es = subscribe(topic, async msg => {
-    if (msg.t !== 'offer') return;
-    if (joinedOnce) return;
-    if (!Number.isFinite(msg.ts) || Math.abs(Date.now() - msg.ts) > PAIRING_TTL) return;
-    joinedOnce = true;
-
-    st.innerHTML = '<span class="spinner"></span><span></span>';
-    st.lastChild.textContent = t('offer-received');
-
-    try{
-      const answerSdp = await createAnswerSDP(msg.sdp);
-      for (let i = 0; i < 3; i++){
-        publish(topic, { t: 'answer', sdp: answerSdp, ts: Date.now() }).catch(() => {});
-        await new Promise(r => setTimeout(r, 400));
+  connectSignal(
+    code,
+    async (msg) => {
+      if (msg.type === 'offer') {
+        // On accepte l'offre à chaque fois pour éviter les blocages
+        st.innerHTML = '<span class="spinner"></span><span></span>';
+        st.lastChild.textContent = t('offer-received');
+        try {
+          const answerSdp = await createAnswerSDP(msg.sdp);
+          sendSignal({ type: 'answer', sdp: answerSdp });
+          st.innerHTML = '<span class="spinner"></span><span></span>';
+          st.lastChild.textContent = t('connecting');
+        } catch (e) {
+          st.className = 'status err';
+          st.textContent = t('nego-failed') + e.message;
+        }
+        if (pc) {
+          pc.onicecandidate = (event) => {
+            if (event.candidate) {
+              sendSignal({ type: 'ice', candidate: event.candidate.toJSON() });
+            }
+          };
+        }
       }
-      if (es) { es.close(); es = null; }
+      if (msg.type === 'ice' && pc && msg.candidate) {
+        try { await pc.addIceCandidate(msg.candidate); } catch (_) {}
+      }
+      if (msg.type === 'peer-left') {
+        st.className = 'status err';
+        st.textContent = t('channel-closed');
+      }
+    },
+    () => {
       st.innerHTML = '<span class="spinner"></span><span></span>';
-      st.lastChild.textContent = t('connecting');
-    }catch(e){
+      st.lastChild.textContent = t('searching-peer');
+    },
+    () => {
       st.className = 'status err';
-      st.textContent = t('nego-failed') + e.message;
+      st.textContent = t('signal-error');
     }
-  }, () => {
-    st.className = 'status err';
-    st.textContent = t('signal-error');
-  });
+  );
 }
 
 function checkDeepLink(){
   const hash = location.hash;
   const m = hash.match(/#join=(\d{6})/);
   if (!m) return;
-  mode = 'ntfy';
+  mode = 'auto';
   $('#chk-manual').checked = false;
   $('#join-code-card').hidden = false;
   $('#join-manual').hidden = true;
@@ -2027,7 +2114,7 @@ async function onConnected(){
 
   if (offerTimer){ clearInterval(offerTimer); offerTimer = null; }
   if (pairingTimer){ clearTimeout(pairingTimer); pairingTimer = null; }
-  if (es){ es.close(); es = null; }
+  closeSignal();
 
   statePromise = new Promise(resolve => {
     stateResolve = resolve;
@@ -2081,7 +2168,6 @@ function updateSasUI(){
   const rejectBtn  = $('#btn-sas-reject');
   const codeEl     = $('#sas-code');
 
-  // Bouton ✓
   if (sasSelfConfirmed){
     confirmBtn.disabled = true;
     confirmBtn.textContent = '✓';
@@ -2090,7 +2176,6 @@ function updateSasUI(){
     confirmBtn.textContent = t('sas-confirm');
   }
 
-  // Bouton ✗
   rejectBtn.disabled = sasRejected;
 
   if (sasRejected){
@@ -2215,7 +2300,7 @@ function onFatal(message){
 
   if (offerTimer){ clearInterval(offerTimer); offerTimer = null; }
   if (pairingTimer){ clearTimeout(pairingTimer); pairingTimer = null; }
-  if (es){ es.close(); es = null; }
+  closeSignal();
   stopPing(); stopSessionTimer();
 
   const cs = $('#conn-status');
@@ -2232,7 +2317,7 @@ function onFatal(message){
 function cleanup(){
   if (offerTimer){ clearInterval(offerTimer); offerTimer = null; }
   if (pairingTimer){ clearTimeout(pairingTimer); pairingTimer = null; }
-  if (es){ try { es.close(); } catch(e){} es = null; }
+  closeSignal();
   if (dc){ const d = dc; dc = null; try { d.close(); } catch(e){} }
   if (pc){ const p = pc; pc = null; try { p.close(); } catch(e){} }
   stopQRScanner();
@@ -2399,7 +2484,7 @@ document.addEventListener('pointerdown', e => {
 });
 
 $('#chk-manual').onchange = e => {
-  mode = e.target.checked ? 'manual' : 'ntfy';
+  mode = e.target.checked ? 'manual' : 'auto';
   $('#hint-home').innerHTML = t(mode === 'manual' ? 'hint-manual' : 'hint-auto');
 };
 
