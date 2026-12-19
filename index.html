@@ -316,6 +316,25 @@
   }
   .qr-overlay[hidden]{display:none}
   .qr-overlay .scanner-box{max-width:420px;width:100%;margin:0}
+
+  /* ===== Bandeau d'installation PWA ===== */
+  .pwa-banner{
+    position:fixed;left:12px;right:12px;bottom:calc(var(--footer-h,64px) + 12px + env(safe-area-inset-bottom));
+    z-index:96;max-width:460px;margin:0 auto;
+    display:flex;align-items:center;gap:12px;padding:12px 14px;
+    background:var(--card);color:var(--text);border:1px solid var(--accent);border-radius:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);
+    transform:translateY(140%);opacity:0;transition:transform .35s ease,opacity .35s ease;
+  }
+  .pwa-banner.show{transform:none;opacity:1}
+  .pwa-banner[hidden]{display:none}
+  .pwa-banner img{width:44px;height:44px;border-radius:10px;flex:none}
+  .pwa-banner .pwa-txt{flex:1;min-width:0}
+  .pwa-banner .pwa-txt strong{display:block;font-size:.95rem}
+  .pwa-banner .pwa-txt span{display:block;font-size:.8rem;color:var(--muted);line-height:1.3}
+  .pwa-banner .pwa-actions{display:flex;flex-direction:column;gap:6px;flex:none}
+  .pwa-banner button{font:inherit;font-size:.85rem;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--muted)}
+  .pwa-banner button.pwa-go{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 </style>
 </head>
 <body>
@@ -501,6 +520,15 @@
   <div class="alt-wrap"><a href="index2.html" id="alt-link" data-i18n="alt-link">🔁 Version de secours (ntfy)</a></div>
 </footer>
 
+<div class="pwa-banner" id="pwa-banner" role="dialog" aria-live="polite" hidden>
+  <img src="https://cdn.jsdelivr.net/gh/Bstudio136/TransfertP2P@main/p2p.png" alt="" />
+  <div class="pwa-txt"><strong data-i18n="pwa-title"></strong><span id="pwa-text"></span></div>
+  <div class="pwa-actions">
+    <button type="button" class="pwa-go" id="pwa-go"></button>
+    <button type="button" id="pwa-later" data-i18n="pwa-later"></button>
+  </div>
+</div>
+
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script>
@@ -594,6 +622,12 @@ const I18N = {
     'signal-error': 'Serveur de signalisation injoignable — utilise le mode manuel.',
     'error-prefix': 'Erreur',
     'footer-dev': 'Développé par',
+    'pwa-title': 'Installer l’application',
+    'pwa-text': 'Accède-y en un tap, plein écran, même sans navigateur.',
+    'pwa-install': 'Installer',
+    'pwa-later': 'Plus tard',
+    'pwa-ios': 'Sur iPhone : touche <b>Partager</b> puis <b>Sur l’écran d’accueil</b>.',
+    'pwa-ok': 'Compris',
     'alt-link': '🔁 Version de secours (ntfy)',
     'decomp-unavailable': 'Ce navigateur ne sait pas décompresser. Utilise un navigateur plus récent.',
     'code-unreadable': 'Code illisible (format inconnu).',
@@ -697,6 +731,12 @@ const I18N = {
     'signal-error': 'Signaling server unreachable — use manual mode.',
     'error-prefix': 'Error',
     'footer-dev': 'Developed by',
+    'pwa-title': 'Install the app',
+    'pwa-text': 'Open it in one tap, full screen, no browser bar.',
+    'pwa-install': 'Install',
+    'pwa-later': 'Later',
+    'pwa-ios': 'On iPhone: tap <b>Share</b> then <b>Add to Home Screen</b>.',
+    'pwa-ok': 'Got it',
     'alt-link': '🔁 Backup version (ntfy)',
     'decomp-unavailable': 'This browser cannot decompress. Use a more recent browser.',
     'code-unreadable': 'Code unreadable (unknown format).',
@@ -799,6 +839,12 @@ const I18N = {
     'signal-error': 'Server di segnalazione irraggiungibile — usa la modalità manuale.',
     'error-prefix': 'Errore',
     'footer-dev': 'Sviluppato da',
+    'pwa-title': 'Installa l’app',
+    'pwa-text': 'Aprila con un tocco, a schermo intero, senza browser.',
+    'pwa-install': 'Installa',
+    'pwa-later': 'Più tardi',
+    'pwa-ios': 'Su iPhone: tocca <b>Condividi</b> poi <b>Aggiungi alla schermata Home</b>.',
+    'pwa-ok': 'Ho capito',
     'alt-link': '🔁 Versione di riserva (ntfy)',
     'decomp-unavailable': 'Questo browser non sa decomprimere. Usa un browser più recente.',
     'code-unreadable': 'Codice illeggibile (formato sconosciuto).',
@@ -901,6 +947,12 @@ const I18N = {
     'signal-error': 'Sinyal sunucusuna ulaşılamıyor — manuel modu kullan.',
     'error-prefix': 'Hata',
     'footer-dev': 'Geliştiren:',
+    'pwa-title': 'Uygulamayı yükle',
+    'pwa-text': 'Tek dokunuşla, tam ekran, tarayıcı olmadan aç.',
+    'pwa-install': 'Yükle',
+    'pwa-later': 'Sonra',
+    'pwa-ios': 'iPhone’da: <b>Paylaş</b> düğmesine, sonra <b>Ana Ekrana Ekle</b>’ye dokun.',
+    'pwa-ok': 'Anladım',
     'alt-link': '🔁 Yedek sürüm (ntfy)',
     'decomp-unavailable': 'Bu tarayıcı açmayı bilmiyor. Daha yeni bir tarayıcı kullan.',
     'code-unreadable': 'Kod okunamıyor (bilinmeyen biçim).',
@@ -2722,6 +2774,86 @@ window.matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', 
 if (!(window.crypto && crypto.subtle)){
   console.warn("crypto.subtle indisponible : vérification SAS désactivée.");
 }
+
+/* ============================================================
+   15b. Installation PWA (proposée dès l'arrivée)
+   ============================================================ */
+(function(){
+  const banner = document.getElementById('pwa-banner');
+  if (!banner) return;
+  const goBtn = document.getElementById('pwa-go');
+  const laterBtn = document.getElementById('pwa-later');
+  const textEl = document.getElementById('pwa-text');
+  const DISMISS_KEY = 'ftxp2p-pwa-dismissed';
+  const DISMISS_MS = 7 * 24 * 3600 * 1000; // ne pas redemander pendant 7 jours
+  let deferred = null;
+
+  const standalone = () =>
+    window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const isIOS = () =>
+    /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const recentlyDismissed = () => {
+    try { return Date.now() - Number(localStorage.getItem(DISMISS_KEY) || 0) < DISMISS_MS; }
+    catch(e){ return false; }
+  };
+  const dismiss = () => {
+    try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch(e){}
+    hide();
+  };
+  function hide(){
+    banner.classList.remove('show');
+    setTimeout(() => { banner.hidden = true; }, 400);
+  }
+  function render(){
+    if (banner.hidden) return;
+    if (deferred){
+      textEl.textContent = t('pwa-text');
+      goBtn.textContent = t('pwa-install');
+    } else {
+      textEl.innerHTML = t('pwa-ios');
+      goBtn.textContent = t('pwa-ok');
+    }
+  }
+  function show(){
+    if (standalone() || recentlyDismissed()) return;
+    banner.hidden = false;
+    render();
+    requestAnimationFrame(() => requestAnimationFrame(() => banner.classList.add('show')));
+  }
+
+  // Chrome / Edge / Android / Samsung Internet
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferred = e;
+    setTimeout(show, 1200);
+  });
+  window.addEventListener('appinstalled', () => { deferred = null; hide(); });
+
+  // iOS Safari : pas d'événement, on affiche le mode d'emploi
+  if (isIOS() && !standalone()) setTimeout(show, 1500);
+
+  goBtn.addEventListener('click', async () => {
+    if (deferred){
+      deferred.prompt();
+      try { await deferred.userChoice; } catch(e){}
+      deferred = null;
+      hide();
+    } else {
+      dismiss();
+    }
+  });
+  laterBtn.addEventListener('click', dismiss);
+
+  // Re-traduit le bandeau quand la langue change
+  const _apply = applyI18n;
+  applyI18n = function(){ _apply(); render(); };
+
+  // Service worker (requis pour l'installation sur certains navigateurs)
+  if ('serviceWorker' in navigator && location.protocol !== 'file:'){
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+})();
 
 checkDeepLink();
 
